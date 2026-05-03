@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aastik Dalal | Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg: #060810;
+  --surface: rgba(255,255,255,0.03);
+  --border: rgba(255,255,255,0.07);
+  --text: #f0f0f5;
+  --muted: #7a7a8c;
+  --accent1: #38bdf8;
+  --accent2: #818cf8;
+  --accent3: #34d399;
+  --grad: linear-gradient(135deg, var(--accent1), var(--accent2));
+}
+
+*{margin:0;padding:0;box-sizing:border-box;scroll-behavior:smooth;}
+
+body{
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+  overflow-x: hidden;
+}
+
+/* ── NOISE TEXTURE ── */
+body::after{
+  content:"";
+  position:fixed;inset:0;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events:none;z-index:9999;opacity:.6;
+}
+
+/* ── GLOW ORBS ── */
+.orb{
+  position:fixed;border-radius:50%;filter:blur(120px);
+  pointer-events:none;z-index:-1;opacity:.35;
+}
+.orb1{width:700px;height:700px;background:#38bdf8;top:-200px;right:-100px;animation:drift1 18s ease-in-out infinite alternate;}
+.orb2{width:500px;height:500px;background:#818cf8;bottom:-100px;left:-150px;animation:drift2 22s ease-in-out infinite alternate;}
+.orb3{width:300px;height:300px;background:#34d399;top:50%;left:40%;animation:drift3 14s ease-in-out infinite alternate;}
+
+@keyframes drift1{to{transform:translate(-80px,100px) scale(1.1);}}
+@keyframes drift2{to{transform:translate(100px,-60px) scale(0.9);}}
+@keyframes drift3{to{transform:translate(-60px,80px);}}
+
+/* ── NAV ── */
+.navbar{
+  position:fixed;top:20px;left:50%;transform:translateX(-50%);
+  padding:10px 32px;
+  background:rgba(12,14,22,0.7);
+  backdrop-filter:blur(20px);
+  border:1px solid var(--border);
+  border-radius:50px;
+  z-index:100;
+  display:flex;align-items:center;gap:40px;
+}
+.nav-logo{
+  font-family:'Syne',sans-serif;
+  font-weight:800;font-size:.9rem;
+  background:var(--grad);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+}
+.navbar ul{display:flex;gap:30px;list-style:none;}
+.navbar a{text-decoration:none;color:var(--muted);font-size:.85rem;letter-spacing:.04em;transition:.2s;}
+.navbar a:hover{color:#fff;}
+
+/* ── HERO ── */
+.hero{
+  min-height:100vh;display:flex;align-items:center;
+  padding:0 8%;position:relative;
+}
+.hero-inner{max-width:750px;}
+
+.hero-tag{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:6px 14px;
+  border:1px solid var(--border);
+  border-radius:20px;
+  font-size:.78rem;letter-spacing:.08em;
+  color:var(--accent3);
+  text-transform:uppercase;
+  margin-bottom:28px;
+  animation: fadeUp .8s ease both;
+}
+.hero-tag::before{
+  content:"";width:6px;height:6px;border-radius:50%;
+  background:var(--accent3);
+  box-shadow:0 0 8px var(--accent3);
+  animation:pulse 2s infinite;
+}
+@keyframes pulse{0%,100%{opacity:1;}50%{opacity:.4;}}
+
+.hero h1{
+  font-family:'Syne',sans-serif;
+  font-size:clamp(3rem,7vw,5.5rem);
+  font-weight:800;
+  line-height:1.05;
+  letter-spacing:-.02em;
+  animation: fadeUp .8s .1s ease both;
+}
+.hero h1 .name-accent{
+  background:var(--grad);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+}
+
+.hero-role{
+  margin-top:16px;
+  font-size:1.1rem;
+  color:var(--accent1);
+  font-weight:500;
+  letter-spacing:.02em;
+  animation: fadeUp .8s .2s ease both;
+}
+
+.hero-desc{
+  margin-top:22px;
+  color:var(--muted);
+  font-size:1rem;
+  line-height:1.8;
+  max-width:600px;
+  animation: fadeUp .8s .3s ease both;
+}
+
+.hero-cta{
+  margin-top:36px;
+  display:flex;gap:14px;flex-wrap:wrap;
+  animation: fadeUp .8s .4s ease both;
+}
+.btn-primary{
+  padding:12px 28px;
+  border-radius:50px;
+  background:var(--grad);
+  color:#fff;
+  text-decoration:none;
+  font-size:.9rem;font-weight:500;
+  transition:opacity .2s, transform .2s;
+}
+.btn-primary:hover{opacity:.85;transform:translateY(-2px);}
+.btn-outline{
+  padding:12px 28px;
+  border-radius:50px;
+  border:1px solid var(--border);
+  color:var(--muted);
+  text-decoration:none;
+  font-size:.9rem;
+  transition:border-color .2s,color .2s,transform .2s;
+}
+.btn-outline:hover{border-color:var(--accent1);color:#fff;transform:translateY(-2px);}
+
+.hero-stats{
+  margin-top:56px;
+  display:flex;gap:40px;flex-wrap:wrap;
+  animation: fadeUp .8s .5s ease both;
+}
+.stat .num{
+  font-family:'Syne',sans-serif;
+  font-size:2rem;font-weight:800;
+  background:var(--grad);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+}
+.stat .label{font-size:.78rem;color:var(--muted);margin-top:2px;}
+
+/* ── SECTION ── */
+section{padding:110px 8%;}
+.section-label{
+  display:inline-block;
+  font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--accent2);
+  margin-bottom:14px;
+}
+.section-title{
+  font-family:'Syne',sans-serif;
+  font-size:clamp(1.8rem,4vw,2.8rem);
+  font-weight:800;
+  letter-spacing:-.02em;
+  margin-bottom:60px;
+  line-height:1.1;
+}
+.section-title span{
+  background:var(--grad);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+}
+
+/* ── PROJECTS ── */
+.projects-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(320px,1fr));
+  gap:20px;
+}
+.project-card{
+  padding:28px;
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:16px;
+  transition:transform .3s,box-shadow .3s,border-color .3s;
+  position:relative;overflow:hidden;
+}
+.project-card::before{
+  content:"";
+  position:absolute;inset:0;
+  background:linear-gradient(135deg,rgba(56,189,248,.06),rgba(129,140,248,.06));
+  opacity:0;transition:opacity .3s;
+}
+.project-card:hover{
+  transform:translateY(-6px);
+  box-shadow:0 20px 40px rgba(0,0,0,.4),0 0 0 1px rgba(56,189,248,.2);
+  border-color:rgba(56,189,248,.25);
+}
+.project-card:hover::before{opacity:1;}
+
+.project-card h3{
+  font-family:'Syne',sans-serif;
+  font-size:1.1rem;font-weight:700;
+  margin-bottom:10px;
+}
+.project-card p{color:var(--muted);font-size:.88rem;line-height:1.6;margin-bottom:18px;}
+.project-link{
+  font-size:.82rem;color:var(--accent1);text-decoration:none;
+  display:inline-flex;align-items:center;gap:5px;
+  transition:gap .2s;
+}
+.project-link:hover{gap:10px;}
+
+/* ── SKILLS ── */
+.skills-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(240px,1fr));
+  gap:20px;
+}
+.skill-group{
+  padding:24px;
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:16px;
+}
+.skill-group-title{
+  font-family:'Syne',sans-serif;
+  font-size:.85rem;font-weight:700;
+  letter-spacing:.06em;
+  margin-bottom:16px;
+}
+.skill-group-title.blue{color:var(--accent1);}
+.skill-group-title.purple{color:var(--accent2);}
+.skill-group-title.green{color:var(--accent3);}
+.skill-group-title.orange{color:#fb923c;}
+
+.skill-group ul{list-style:none;}
+.skill-group li{
+  font-size:.85rem;color:var(--muted);
+  padding:5px 0;
+  display:flex;align-items:center;gap:8px;
+}
+.skill-group li::before{
+  content:"";width:4px;height:4px;border-radius:50%;
+  background:var(--border);flex-shrink:0;
+}
+
+/* ── CONTACT ── */
+.contact-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:20px;
+  max-width:700px;
+}
+.contact-item{
+  padding:22px 24px;
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:14px;
+  display:flex;flex-direction:column;gap:4px;
+  transition:border-color .2s;
+}
+.contact-item:hover{border-color:rgba(56,189,248,.3);}
+.contact-item .c-label{font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);}
+.contact-item a,.contact-item span{
+  color:var(--text);font-size:.9rem;text-decoration:none;
+  word-break:break-all;
+}
+.contact-item a:hover{color:var(--accent1);}
+
+/* ── FOOTER ── */
+footer{
+  text-align:center;padding:32px;
+  color:var(--muted);font-size:.8rem;
+  border-top:1px solid var(--border);
+}
+
+/* ── DIVIDER ── */
+.divider{
+  width:40px;height:3px;
+  background:var(--grad);
+  border-radius:4px;
+  margin-bottom:50px;
+}
+
+/* ── FADE ANIMATION ── */
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(24px);}
+  to{opacity:1;transform:translateY(0);}
+}
+.reveal{
+  opacity:0;transform:translateY(30px);
+  transition:opacity .7s ease,transform .7s ease;
+}
+.reveal.visible{opacity:1;transform:translateY(0);}
+
+/* ── SCROLL INDICATOR ── */
+.scroll-hint{
+  position:absolute;bottom:40px;left:8%;
+  display:flex;align-items:center;gap:10px;
+  font-size:.75rem;color:var(--muted);letter-spacing:.1em;text-transform:uppercase;
+}
+.scroll-hint::before{
+  content:"";width:30px;height:1px;background:var(--muted);
+}
+
+@media(max-width:768px){
+  .navbar ul{gap:18px;}
+  .nav-logo{display:none;}
+  .contact-grid{grid-template-columns:1fr;}
+  .hero-stats{gap:24px;}
+}
+</style>
+</head>
+<body>
+
+<div class="orb orb1"></div>
+<div class="orb orb2"></div>
+<div class="orb orb3"></div>
+
+<!-- NAV -->
+<nav class="navbar">
+  <div class="nav-logo">AD</div>
+  <ul>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-tag">Available for opportunities</div>
+    <h1>Aastik <span class="name-accent">Dalal</span></h1>
+    <div class="hero-role">BTech CSE · 3rd Year · Graduating 2027</div>
+    <p class="hero-desc">
+      I am a Computer Science undergraduate with a strong foundation in programming, web development, 
+      and emerging technologies like AI and cloud computing. I am passionate about building efficient 
+      and user-focused applications, writing clean and maintainable code, and solving real-world 
+      problems through technology.
+    </p>
+    <div class="hero-cta">
+      <a href="#projects" class="btn-primary">View Projects →</a>
+      <a href="#contact" class="btn-outline">Get in Touch</a>
+    </div>
+
+  </div>
+  <div class="scroll-hint">Scroll to explore</div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="reveal">
+    <div class="section-label">Work</div>
+    <h2 class="section-title">Featured <span>Projects</span></h2>
+  </div>
+  <div id="projects-container" class="projects-grid reveal"></div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="reveal">
+    <div class="section-label">Expertise</div>
+    <h2 class="section-title">Skills &amp; <span>Technologies</span></h2>
+  </div>
+  <div class="skills-grid reveal">
+    <div class="skill-group">
+      <div class="skill-group-title blue">Cloud Platforms</div>
+      <ul>
+        <li>Amazon S3 (Static Hosting &amp; Bucket Policies)</li>
+        <li>Amazon CloudFront (Global CDN + HTTPS)</li>
+        <li>AWS IAM (User Management &amp; Secure Access)</li>
+        <li>S3 Static Website Architecture</li>
+      </ul>
+    </div>
+    <div class="skill-group">
+      <div class="skill-group-title purple">DevOps &amp; Tools</div>
+      <ul>
+        <li>Git &amp; GitHub (Version Control)</li>
+        <li>GitHub Actions (CI/CD Automation)</li>
+        <li>Version Control &amp; Deployment Pipelines</li>
+      </ul>
+    </div>
+    <div class="skill-group">
+      <div class="skill-group-title green">Programming</div>
+      <ul>
+        <li>C++</li>
+        <li>Python</li>
+        <li>JavaScript</li>
+        <li>HTML5 &amp; CSS3 (Responsive Design)</li>
+      </ul>
+    </div>
+    <div class="skill-group">
+      <div class="skill-group-title orange">Frameworks &amp; Other</div>
+      <ul>
+        <li>Next.js</li>
+        <li>Supabase</li>
+        <li>Linux Fundamentals</li>
+        <li>Basic Networking (DNS, CDN, HTTPS)</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="reveal">
+    <div class="section-label">Get in Touch</div>
+    <h2 class="section-title">Let's <span>Connect</span></h2>
+  </div>
+  <div class="contact-grid reveal">
+    <div class="contact-item">
+      <span class="c-label">Email</span>
+      <a href="mailto:aastikdalal@gmail.com">aastikdalal@gmail.com</a>
+    </div>
+    <div class="contact-item">
+      <span class="c-label">Phone</span>
+      <span>+91 8816080409</span>
+    </div>
+    <div class="contact-item">
+      <span class="c-label">GitHub</span>
+      <a href="https://github.com/aastikdalal" target="_blank">github.com/aastikdalal</a>
+    </div>
+    <div class="contact-item">
+      <span class="c-label">LinkedIn</span>
+      <a href="https://www.linkedin.com/in/aastik-dalal-b40377356/" target="_blank">linkedin.com/in/aastik-dalal</a>
+    </div>
+  </div>
+</section>
+
+<footer>© 2026 Aastik Dalal · Built with passion</footer>
+
+<script>
+// ── Single project ──
+(function() {
+  const container = document.getElementById("projects-container");
+  container.innerHTML = `
+    <div class="project-card">
+      <div style="display:flex;align-items:center;margin-bottom:6px;">
+        <h3>disease-prediction</h3>
+      </div>
+      <span style="font-size:.75rem;color:var(--accent3);margin-bottom:12px;display:block;">● Python · Machine Learning</span>
+      <p>An ML-powered application that predicts possible diseases based on symptoms using trained classification models. Built to explore real-world applications of AI in healthcare.</p>
+      <a href="https://github.com/aastikdalal/disease-prediction" target="_blank" class="project-link">View on GitHub <span>→</span></a>
+    </div>
+  `;
+})();
+
+// ── Scroll reveal ──
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add("visible"); }
+  });
+}, { threshold: 0.12 });
+document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
